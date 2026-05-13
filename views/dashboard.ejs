@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HR System</title>
+    <!-- Kita pakai styling sederhana dulu ya untuk ngetes -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 { color: #131b2e; }
+        .info { margin-bottom: 20px; line-height: 1.6; }
+        .btn-logout {
+            display: inline-block;
+            background-color: #ba1a1a;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .btn-logout:hover { background-color: #93000a; }
+        .admin-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #0058be;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Halo, <%= userName %>! 👋</h1>
+        
+        <div class="info">
+            <p><strong>Email:</strong> <%= userEmail %></p>
+            <!-- Menampilkan role array dari session -->
+            <p><strong>Jabatan / Hak Akses:</strong> <%= userRoles.join(', ') %></p>
+        </div>
+
+        <hr style="border: 1px solid #eee;">
+
+        <!-- Tombol untuk ngetes fungsi ACL yang udah kita buat -->
+        <a href="/admin-panel" class="admin-link">🔒 Coba Akses Ruangan Khusus Admin</a>
+        <br>
+        
+        <!-- Tombol Logout -->
+        <a href="/logout" class="btn-logout">Keluar (Logout)</a>
+    </div>
+
+</body>
+</html>

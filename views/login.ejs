@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login - HR System</title>
+
+    <!-- Mengambil Font dan Icon dari Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <!-- Memanggil file CSS yang sudah dipisah -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Memanggil Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Memanggil konfigurasi Tailwind yang sudah dipisah -->
+    <script src="/js/tailwind-config.js"></script>
+</head>
+
+<body class="font-body-md text-on-background selection:bg-secondary-fixed selection:text-on-secondary-fixed bg-surface">
+    <main class="min-h-screen flex items-center justify-center p-gutter">
+        <div class="w-full max-w-[440px] flex flex-col gap-stack-lg">
+            
+            <!-- Branding Section -->
+            <div class="flex flex-col items-center gap-stack-sm text-center">
+                <div class="w-16 h-16 bg-primary-container flex items-center justify-center rounded-xl shadow-sm mb-base">
+                    <span class="material-symbols-outlined text-on-primary text-[32px]" data-icon="account_tree">account_tree</span>
+                </div>
+                <h1 class="font-display-md text-display-md text-primary tracking-tight">HR System</h1>
+                <p class="font-body-md text-on-surface-variant">Silakan masuk ke akun administratif Anda</p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 shadow-[0px_1px_3px_rgba(0,0,0,0.05)]">
+                <!-- Tambahkan action="/login" dan method="POST" saat menyambungkan ke Express router -->
+                <form class="flex flex-col gap-stack-lg">
+                    
+                    <!-- Email Input -->
+                    <div class="flex flex-col gap-base">
+                        <label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="email">Alamat Email</label>
+                        <div class="relative group">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors" data-icon="mail">mail</span>
+                            <!-- Pastikan ada atribut name="email" untuk Express.js -->
+                            <input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary transition-all outline-none text-body-md placeholder:text-outline" id="email" name="email" placeholder="nama@perusahaan.id" required type="email" />
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="flex flex-col gap-base">
+                        <div class="flex justify-between items-center">
+                            <label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="password">Kata Sandi</label>
+                            <a class="font-label-md text-label-md text-secondary hover:underline transition-all" href="#">Lupa Kata Sandi?</a>
+                        </div>
+                        <div class="relative group">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors" data-icon="lock">lock</span>
+                            <!-- Pastikan ada atribut name="password" untuk Express.js -->
+                            <input class="w-full pl-12 pr-12 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary transition-all outline-none text-body-md placeholder:text-outline" id="password" name="password" placeholder="••••••••" required type="password" />
+                            <button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant transition-colors" type="button">
+                                <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center gap-stack-md">
+                        <input class="w-4 h-4 text-secondary border-outline-variant rounded focus:ring-secondary cursor-pointer" id="remember" type="checkbox" />
+                        <label class="font-body-md text-body-md text-on-surface-variant cursor-pointer select-none" for="remember">Tetap masuk di perangkat ini</label>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button class="w-full bg-primary-container text-on-primary py-3.5 rounded-lg font-label-md text-body-md hover:bg-black active:scale-[0.98] transition-all flex items-center justify-center gap-base shadow-sm" type="submit">
+                        Masuk
+                        <span class="material-symbols-outlined text-[20px]" data-icon="login">login</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer / Support -->
+            <div class="flex flex-col items-center gap-stack-sm">
+                <div class="flex items-center gap-base text-outline">
+                    <span class="material-symbols-outlined text-[18px]" data-icon="help_outline">help_outline</span>
+                    <p class="font-body-md text-body-md">Butuh bantuan akses?</p>
+                    <a class="text-secondary font-semibold hover:underline" href="#">Hubungi IT Support</a>
+                </div>
+                <p class="text-label-md text-outline-variant mt-stack-md">© 2024 HR System Indonesia. Versi 2.4.0</p>
+            </div>
+            
+        </div>
+    </main>
+</body>
+</html>
