@@ -1,68 +1,45 @@
 <!DOCTYPE html>
-<html lang="id">
+<html class="light" lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Dashboard - HR System</title>
-    <!-- Kita pakai styling sederhana dulu ya untuk ngetes -->
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 50px;
-            display: flex;
-            justify-content: center;
-        }
-        .card {
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 500px;
-        }
-        h1 { color: #131b2e; }
-        .info { margin-bottom: 20px; line-height: 1.6; }
-        .btn-logout {
-            display: inline-block;
-            background-color: #ba1a1a;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 20px;
-        }
-        .btn-logout:hover { background-color: #93000a; }
-        .admin-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: #0058be;
-            text-decoration: none;
-            font-weight: bold;
-        }
-    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="/js/tailwind-config.js"></script>
 </head>
-<body>
-
-    <div class="card">
-        <h1>Halo, <%= userName %>! 👋</h1>
+<body class="font-body-md text-on-background bg-surface p-6">
+    <main class="max-w-6xl mx-auto flex flex-col gap-6">
         
-        <div class="info">
-            <p><strong>Email:</strong> <%= userEmail %></p>
-            <!-- Menampilkan role array dari session -->
-            <p><strong>Jabatan / Hak Akses:</strong> <%= userRoles.join(', ') %></p>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-sm flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-primary text-on-primary p-2 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">corporate_fare</span>
+                </div>
+                <div>
+                    <h1 class="font-display-sm text-lg font-bold text-primary">HR System Dashboard</h1>
+                    <p class="text-xs text-on-surface-variant">Selamat Datang, <%= userName %>!</p>
+                </div>
+            </div>
+            
+            <a href="/login" class="bg-error/10 text-error px-4 py-2 rounded-xl text-sm font-semibold hover:bg-error hover:text-on-error transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">logout</span> Keluar
+            </a>
         </div>
 
-        <hr style="border: 1px solid #eee;">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-8 shadow-sm min-h-[400px] flex flex-col items-center justify-center text-center">
+            <div class="text-primary/40 mb-3">
+                <span class="material-symbols-outlined text-6xl">dashboard_customize</span>
+            </div>
+            <h2 class="text-xl font-bold text-on-surface">Halaman Dashboard Utama</h2>
+            <p class="text-sm text-on-surface-variant mt-1 max-w-sm">
+                Halo <strong><%= userName %></strong> (<%= userEmail %>). Hak akses kamu saat ini: <span class="badge bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.5 rounded text-xs uppercase font-semibold"><%= roles.join(', ') %></span>.
+            </p>
+            <p class="text-xs text-on-surface-variant/70 mt-4 max-w-xs border border-dashed border-outline-variant p-3 rounded-xl bg-surface-container-low">
+                Halaman ini masih kosong dan siap kamu isi dengan komponen tabel data pegawai atau statistik tim kamu!
+            </p>
+        </div>
 
-        <!-- Tombol untuk ngetes fungsi ACL yang udah kita buat -->
-        <a href="/admin-panel" class="admin-link">🔒 Coba Akses Ruangan Khusus Admin</a>
-        <br>
-        
-        <!-- Tombol Logout -->
-        <a href="/logout" class="btn-logout">Keluar (Logout)</a>
-    </div>
-
+    </main>
 </body>
 </html>

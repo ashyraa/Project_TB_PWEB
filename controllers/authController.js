@@ -1,4 +1,4 @@
-const db = require('../db'); // Asumsi ini mengekspor koneksi mysql2.promise()
+const db = require('../db'); 
 const bcrypt = require('bcryptjs'); 
 
 const showLoginPage = (req, res) => {
@@ -14,23 +14,19 @@ const processLogin = async (req, res) => {
         
         // Kalau email gak ketemu
         if (users.length === 0) {
-            // Sebaiknya ini di-redirect kembali ke /login dengan pesan error
             return res.send("Email tidak ditemukan!"); 
         }
 
         const user = users[0];
 
         // 2. Pengecekan Password
-
         const isMatch = await bcrypt.compare(password, user.password);
         
-
         if (!isMatch) {
             return res.send("Password salah!");
         }
 
-        // 3. Ambil Role user (Ini awal dari ACL)
-        // Kita gabung tabel model_has_roles dan roles untuk dapet nama role-nya
+        // 3. Ambil Role user dari database
         const [roles] = await db.execute(`
             SELECT r.name 
             FROM roles r
@@ -38,18 +34,17 @@ const processLogin = async (req, res) => {
             WHERE mhr.model_id = ?
         `, [user.id]);
 
-        // Buat array berisi nama role, misal: ['admin', 'manager']
+        // Buat array berisi nama role, misal: ['admin'] atau ['admin_kepegawaian']
         const userRoles = roles.map(role => role.name);
 
         // 4. Simpan identitas ke dalam Session
         req.session.userId = user.id;
         req.session.userEmail = user.email;
         req.session.userName = user.name;
-        req.session.roles = userRoles; // Simpan role untuk dicek di setiap halaman nanti
+        req.session.roles = userRoles; 
 
-        // 5. Arahkan ke halaman utama/dashboard kalau sukses
-        res.send(`Login Sukses, ${user.name}! Role kamu: ${userRoles.join(', ')}`);
-        // Nanti ganti res.send dengan: res.redirect('/dashboard');
+        // 5. Langsung alihkan ke halaman dashboard utama
+        return res.redirect('/dashboard');
 
     } catch (error) {
         console.error("Database Error:", error);
