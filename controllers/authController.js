@@ -6,44 +6,35 @@ const showLoginPage = (req, res) => {
 };
 
 const processLogin = async (req, res) => {
-    const { email, password } = req.body;
+    // email di sini berisi 'admin@hrsystem.id' yang diketik dari form kamu
+    const { email, password } = req.body; 
 
     try {
-        // 1. Cari user di tabel 'users' berdasarkan email
+        // 1. CARI BERDASARKAN KOLOM 'email' (Biar klop dengan isi database)
         const [users] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
         
-        // Kalau email gak ketemu
         if (users.length === 0) {
-            return res.send("Email tidak ditemukan!"); 
+            return res.send("User tidak ditemukan di database!"); 
         }
 
         const user = users[0];
 
-        // 2. Pengecekan Password
+        // 2. Bandingkan password ketikan '12345678' dengan hash bcrypt asli dari DB
         const isMatch = await bcrypt.compare(password, user.password);
         
         if (!isMatch) {
-            return res.send("Password salah!");
+            return res.send("Password salah! Hash bcrypt tidak cocok.");
         }
 
-        // 3. Ambil Role user dari database
-        const [roles] = await db.execute(`
-            SELECT r.name 
-            FROM roles r
-            JOIN model_has_roles mhr ON r.id = mhr.role_id
-            WHERE mhr.model_id = ?
-        `, [user.id]);
+        // 3. Ambil role langsung dari kolom 'role' (baris 1 isinya 'admin')
+        const userRoles = [user.role]; 
 
-        // Buat array berisi nama role, misal: ['admin'] atau ['admin_kepegawaian']
-        const userRoles = roles.map(role => role.name);
-
-        // 4. Simpan identitas ke dalam Session
+        // 4. Simpan identitas user ke Session
         req.session.userId = user.id;
-        req.session.userEmail = user.email;
         req.session.userName = user.name;
         req.session.roles = userRoles; 
 
-        // 5. Langsung alihkan ke halaman dashboard utama
+        // 5. Alihkan langsung ke halaman dashboard kosongan ber-sidebar kiri
         return res.redirect('/dashboard');
 
     } catch (error) {
